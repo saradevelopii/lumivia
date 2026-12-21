@@ -26,9 +26,10 @@ Entre as sessões, o acompanhamento costuma se perder em mensagens soltas, arqui
 Um app único, que abre no celular como aplicativo, com duas visões:
 
 **Paciente**
-- **Diário** com humor obrigatório, vários registros por dia, editor com negrito, listas e emojis, e opção de registrar sobre o dia anterior.
+- **Diário** com humor obrigatório, vários registros por dia, editor com negrito, listas e emojis, opção de registrar sobre o dia anterior e rascunho salvo automaticamente (o texto não se perde se o app fechar).
 - **Conteúdos** liberados por fase da jornada (vídeos, textos, exercícios, PDFs e áudios) ou individualmente.
-- **Sessões**: resumo, objetivos da semana e materiais de cada encontro.
+- **Sessões**: resumo, objetivos da semana e materiais de cada encontro. A sessão aparece na data em que aconteceu, com "resumo em breve" até a terapeuta liberar.
+- **Metas** com a data em que foram combinadas e concluídas.
 - **Roda da Vida** com histórico e comparação entre preenchimentos.
 - **Exercícios guiados** em etapas, como o "Antes e depois do novo", para situações que geram ansiedade.
 - **Compromisso consigo mesmo**, assumido uma única vez, com lembrete gentil nos dias difíceis.
@@ -36,7 +37,8 @@ Um app único, que abre no celular como aplicativo, com duas visões:
 
 **Terapeuta**
 - Lista de pacientes com sinais de atenção (diário novo, termo pendente) e pacientes inativos separados.
-- Ficha completa: fases, metas, tarefas, sessões com notas privadas, termos de acordo por paciente.
+- Ficha completa: fases, metas com resumo mensal (definidas e concluídas), tarefas, sessões com notas privadas e termos de acordo por paciente.
+- Sessão registrada na hora e resumo escrito depois, sem bagunçar a linha do tempo do diário.
 - Diário de cada paciente agrupado por mês, com busca, filtros, notas privadas e marcação "levar para a sessão".
 - Relatório da Roda da Vida para imprimir ou salvar em PDF.
 - Biblioteca de conteúdos e publicação de novidades para os pacientes.
@@ -57,7 +59,7 @@ flowchart LR
   end
   subgraph Supabase
     B[Auth<br>login e recuperação de senha]
-    C[(Postgres<br>21 tabelas, 69 políticas RLS)]
+    C[(Postgres<br>22 tabelas, 70 políticas RLS)]
     D[Storage<br>arquivos privados, URLs assinadas]
   end
   E[YouTube não listado<br>vídeos]
