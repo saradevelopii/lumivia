@@ -52,22 +52,7 @@ Um app único, que abre no celular como aplicativo, com duas visões:
 
 ## Arquitetura
 
-```mermaid
-flowchart LR
-  subgraph Navegador
-    A[SPA em JavaScript puro<br>rotas por hash, PWA]
-  end
-  subgraph Supabase
-    B[Auth<br>login e recuperação de senha]
-    C[(Postgres<br>22 tabelas, 70 políticas RLS)]
-    D[Storage<br>arquivos privados, URLs assinadas]
-  end
-  E[YouTube não listado<br>vídeos]
-  A -->|chave publishable| B
-  A -->|PostgREST| C
-  A --> D
-  A -.->|embed| E
-```
+<p align="center"><img src="docs/arquitetura.png" alt="Arquitetura do Lumivia: PWA em JavaScript, Supabase (Auth, API REST, Postgres com RLS, Storage), Cloudflare Pages e CI/CD" width="100%"></p>
 
 | Camada | Escolha | Por quê |
 | --- | --- | --- |
