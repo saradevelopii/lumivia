@@ -76,18 +76,27 @@ Diário e sessões são dados de saúde. A segurança não depende do front-end:
 
 ## Qualidade
 
-Venho de 4 anos como QA, e o projeto foi construído com a mesma disciplina:
+Venho de 4 anos como QA, e o projeto tem uma suíte de testes automatizados que roda no **GitHub Actions** a cada mudança e barra a publicação se algo importante quebrar. O código dos testes fica no repositório privado; aqui está a estratégia.
 
-- **Políticas RLS testadas** em um Postgres local com stubs do Auth do Supabase, simulando paciente A, paciente B e terapeuta em cada regra.
-- **Testes de interface com Playwright** sobre um back-end simulado, cobrindo os fluxos principais nos dois perfis e nos dois temas.
-- **Acessibilidade**: estados com `aria-pressed`, foco visível, textos alternativos, contraste revisado no tema escuro e layout pensado para celular.
-- **Migrações versionadas** (14 até agora), sempre idempotentes, para evoluir o banco sem perder dados.
+| Camada | Ferramenta | Casos | O que garante |
+|---|---|---|---|
+| **Unitários** | `node:test` | 16 | Regras de cálculo: datas e fuso, média de humor, metas por mês, rascunho do diário, texto do usuário nunca vira código (XSS) |
+| **Segurança do banco** | SQL em Postgres 16 com o Auth do Supabase simulado | 20 casos · 28 verificações | Cada regra de RLS testada com terapeuta, paciente A, paciente B, paciente inativo e visitante sem login |
+| **Funcionais (E2E)** | Playwright | 42 | Todos os módulos nos dois perfis: diário, sessões, metas, acordos, conteúdos, Roda da Vida, exercícios, novidades, conta |
+| **Não funcionais** | Playwright | 5 | Acessibilidade, navegação por teclado, tela de 360 px, carregamento em 4G, uso sem internet |
+| **Regressão** | Playwright | 4 + 1 por bug corrigido | Cada bug que já aconteceu vira teste para não voltar |
+
+- **Smoke** com os 39 casos críticos (P0) a cada push; **regressão completa** na branch principal e toda noite.
+- Plano de testes com IDs, prioridades e rastreabilidade de defeitos.
+- **Defeitos encontrados pelos próprios testes:** 6 corrigidos (entre eles, um layout que cortava em celulares de 360 px, pego pelo CI) e 1 de acessibilidade em aberto: contraste abaixo de 4,5:1 em elementos do tema escuro, monitorado por testes de "falha esperada" até a correção.
+- Antes de criar os testes unitários, as regras foram extraídas da interface para um módulo próprio (refatoração para testabilidade), e os testes de tela confirmaram que o comportamento não mudou.
+- **Migrações versionadas** (15 até agora); a instalação nova e a migração mais recente são testadas para rodar sem erro.
 
 ## Meu papel
 
 Projeto individual. Fiz a concepção do produto a partir da minha prática clínica, o levantamento de requisitos, o design de cada tela, a modelagem das regras de acesso, os testes, a publicação e a evolução contínua. Várias funcionalidades, como o registro sobre o dia anterior e o tema escuro, nasceram de sugestões de pacientes.
 
-**Stack:** JavaScript · HTML · CSS · Supabase · PostgreSQL · RLS · PWA · Playwright · Cloudflare Pages
+**Stack:** JavaScript · HTML · CSS · Supabase · PostgreSQL · RLS · PWA · Playwright · node:test · GitHub Actions · Cloudflare Pages
 
 ## Próximos passos
 
